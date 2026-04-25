@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.filled.Add
@@ -117,7 +118,10 @@ fun ClassroomsScreen(
 
     LaunchedEffect(successMessage) {
         if (successMessage != null) {
-            snackbarHostState.showSnackbar(message = successMessage)
+            snackbarHostState.showSnackbar(
+                message = successMessage,
+                withDismissAction = true
+            )
             onSuccessMessageShown()
         }
     }
@@ -163,12 +167,18 @@ fun ClassroomsScreen(
             AppBottomBar()
         },
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState) { snackbarData ->
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.padding(bottom = 72.dp)
+            ) { snackbarData ->
                 Snackbar(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    modifier = Modifier.padding(horizontal = 14.dp),
                     snackbarData = snackbarData,
                     containerColor = AppPrimary,
-                    contentColor = AppBackground
+                    contentColor = AppBackground,
+                    dismissActionContentColor = AppBackground,
+                    shape = RoundedCornerShape(16.dp),
+                    actionOnNewLine = false
                 )
             }
         }
@@ -195,7 +205,7 @@ fun ClassroomsScreen(
                     start = 14.dp,
                     end = 14.dp,
                     top = 12.dp,
-                    bottom = 96.dp
+                    bottom = 120.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
